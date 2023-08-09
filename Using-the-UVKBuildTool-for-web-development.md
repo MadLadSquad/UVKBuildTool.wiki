@@ -7,7 +7,7 @@ Call the `UVKBuildTool --build` with the location of your build directory and th
 
 ## The `uvproj.yaml` file
 You can define a `uvproj.yaml` file in your project's directory. It provides configuration for the generator. A full file would look similar to this:
-```cpp
+```yaml
 variables:
   - var: a
     val: a
