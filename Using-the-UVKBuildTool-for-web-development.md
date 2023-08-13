@@ -65,6 +65,11 @@ This is a list of commands that will be executed to run a local web server for t
 ### The `run-localhost-automatically` field
 If you're running the build tool on a CI system, like GitHub actions, you can set this variable to `false` to disable running the localhost commands and therefore escaping an infinite loop occurring.
 
+### The `custom-pre-generation-commands` field
+Here, you can list commands that will be executed before the pages are processed and generated.
+
+Useful for converting Markdown to HTML.
+
 ## The custom `include` function
 A custom `include` function is provided to the templating engine. Using it, you can do automatic copy-paste from a file into your file in a way, similar to C's `#include` statements
 
