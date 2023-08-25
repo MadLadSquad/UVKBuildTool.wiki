@@ -3,7 +3,7 @@ The web mode of the tool provides additional tools for developing websites with 
 ## Compiling for web
 To compile for web, simply run the `setup-web.sh` function with an argument for your web project's location. There is only 1 command in this version of the build tool.
 
-Call the `UVKBuildTool --build` with the location of your build directory and the location of your project to build and automatically host your project\*
+Call the `UVKBuildTool --build` with the location of your build directory and the location of your project to build and automatically host your project\*.
 
 ## The `uvproj.yaml` file
 You can define a `uvproj.yaml` file in your project's directory. It provides configuration for the generator. A full file would look similar to this:
