@@ -75,6 +75,21 @@ A custom `include` function is provided to the templating engine. Using it, you 
 
 The function receives a list of files. All files' contents are run through the templating engine and then their content is concatenated into a string, which is placed on the position of the include call.
 
+## Custom localisation functions
+We use the [UntitledI18N](https://github.com/MadLadSquad/UntitledI18N) library for localising websites. The following 2 functions can be used to translate your page:
+1. `_` - Given a string ID, returns the translation. Additionally, pass an array after the ID to feed the positional arguments or a map to feed temporary variables
+1. `ui18n_push_global_variable` - Given a variadic list of arguments, pushes a global variable. Every odd argument(after the function name) is the name of the variable, and every even argument is its value.
+
+Translation config files are stored under the `Translations` directory.
+
+---
+
+Generated pages are stored under a directory corresponding to their locale. For example, the translated version of `index.html` for `en_US` is stored under `mysite/en_US/index.html`.
+
+---
+
+More information about the translation format can be found [here](https://github.com/MadLadSquad/UntitledI18N/wiki/The-translation-format).
+
 ## Adding custom functions to the templating engine
 When first setting up the build tool for your project, a `UBTCustomFunctions` folder will be created, with the only function there being `UBT::funcExportMain`.
 
