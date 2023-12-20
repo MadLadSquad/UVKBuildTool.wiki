@@ -113,6 +113,8 @@ function there being `UBT::funcExportMain`.
 This function is called every time you build your project. Here you can add custom functions and variables to the 
 generator. A reference to the generator used by the build tool is provided to the function as its only argument.
 
-Since this function is written in C++, you will need to rebuild the build tool. To do this easily, run `rebuild.sh` 
-with its only argument being the file location of your project. Rerun this function every time you change the 
-`UBTCustomFunctions.cpp` and `UBTCustomFunctions.hpp` files.
+Since this function is written in C++, you will need to rebuild the build tool. To do this easily, run `rebuild.sh` by passing the file location of your project and your project type `--web`(this is what you want to use) or `--framework`. Example:
+```sh
+./rebuild.sh .. --web
+```
+Rerun this function every time you change the `UBTCustomFunctions.cpp` and `UBTCustomFunctions.hpp` files.
