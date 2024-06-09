@@ -1,13 +1,13 @@
 The web mode of the tool provides additional tools for developing websites with static component systems. 
-When run on a project, the tool will copy all files to an output directory, run the templating engine on them and 
+When run on a project, the tool will copy all files to an output directory, run the templating engine on them, and 
 host the files locally using your preferred web server.
 
 ## Compiling for web
-To compile for web, simply run the `setup-web.sh` function with an argument for your web project's location. 
+To compile for web, simply run the `setup-web.sh` shell script with an argument for your web project's location.
 There is only 1 command in this version of the build tool.
 
-Call the `UVKBuildTool --build` with the location of your build directory and the location of your project to 
-build and automatically host your project\*.
+Call the `UVKBuildTool --build` command with the location of your build directory, and the location of your project.
+This will build and automatically host your project\*.
 
 ## The `uvproj.yaml` file
 You can define a `uvproj.yaml` file in your project's directory. It provides configuration for the generator. 
@@ -47,10 +47,10 @@ localhost-commands:
 ```
 
 ### Variables
-Under the `variables` key holds an array of variable objects. Each variable object has a name and can hold a string key, 
+The `variables` key holds an array of variable objects. Each variable object has a name and can hold a string key,
 an array or a map.
 
-When call `UVKBuildTool --build` these variables are added to the parser and all files that will have templating 
+When `UVKBuildTool --build` is called, these variables are added to the parser and all files that have templating
 applied on them, can use these variables.
 
 ### Allowed extensions
