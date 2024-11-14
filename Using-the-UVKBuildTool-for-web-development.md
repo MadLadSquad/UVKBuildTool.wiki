@@ -2,6 +2,9 @@ The web mode of the tool provides additional tools for developing websites with 
 When run on a project, the tool will copy all files to an output directory, run the templating engine on them, and 
 host the files locally using your preferred web server.
 
+> [!CAUTION]
+> The system packages for the UVKBuildTool only refer to the [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework) version, since the web version should be website-specific.
+
 ## Compiling for web
 To compile for web, simply run the `setup-web.sh` shell script with an argument for your web project's location.
 There is only 1 command in this version of the build tool.
