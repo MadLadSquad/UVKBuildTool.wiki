@@ -3,7 +3,7 @@ When run on a project, the tool will copy all files to an output directory, run 
 host the files locally using your preferred web server.
 
 > [!CAUTION]
-> The system packages for the UVKBuildTool only refer to the [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework) version, since the web version should be website-specific.
+> The system packages for the UVKBuildTool are only built for the [UntitledImGuiFramework](https://github.com/MadLadSquad/UntitledImGuiFramework), since the web version should be project-specific.
 
 ## Compiling for web
 To compile for web, simply run the `setup-web.sh` shell script with an argument for your web project's location.
