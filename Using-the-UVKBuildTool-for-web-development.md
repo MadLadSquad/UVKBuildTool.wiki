@@ -62,7 +62,8 @@ In this list, you can add all file extensions you want to use the templating eng
 ### File name blacklist
 In this list, you can blacklist specific file names from being added to the output build.
 
-# ALWAYS BLACKLIST `UBTCustomFunctions`, `.git` and `UVKBuildTool`, OTHERWISE YOUR FILE COPY OPERATIONS WILL REALLY SLOW!!!
+> [!CAUTION]
+> Try to blacklist any large files that will not be used. For example, we blacklist `UBTCustomFunctions`, `.git` and `UVKBuildTool` by default due to slow file copy operations.
 
 ### Intermediate extensions
 In this list, you can list intermediate extensions. These files will have templating applied to them, but will be 
