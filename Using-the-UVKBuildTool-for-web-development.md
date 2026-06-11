@@ -10,7 +10,7 @@ To compile for web, simply run the `setup-web.sh` shell script with an argument 
 There is only 1 command in this version of the build tool.
 
 Call the `UVKBuildTool --build` command with the location of your build directory, and the location of your project.
-This will build and automatically host your project\*.
+This will build and automatically host your project.
 
 ## The `uvproj.yaml` file
 You can define a `uvproj.yaml` file in your project's directory. It provides configuration for the generator.
@@ -50,11 +50,11 @@ localhost-commands:
 ```
 
 ### Variables
-The `variables` key holds an array of variable objects. Each variable object has a name and can hold a string key,
-an array or a map.
+The `variables` key holds an array of variable objects. Each variable object has a name and can hold a string,
+an array, or a map.
 
 When `UVKBuildTool --build` is called, these variables are added to the parser and all files that have templating
-applied on them, can use these variables.
+applied to them can use these variables.
 
 ### Allowed extensions
 In this list, you can add all file extensions you want to use the templating engine on.
@@ -63,21 +63,21 @@ In this list, you can add all file extensions you want to use the templating eng
 In this list, you can blacklist specific file names from being added to the output build.
 
 > [!CAUTION]
-> Try to blacklist any large files that will not be used. For example, we blacklist `UBTCustomFunctions`, `.git` and `UVKBuildTool` by default due to slow file copy operations.
+> Try to blacklist any large files that will not be used. For example, we blacklist `UBTCustomFunctions`, `.git`, and `UVKBuildTool` by default due to slow file copy operations.
 
 ### Intermediate extensions
 In this list, you can list intermediate extensions. These files will have templating applied to them, but will be
 deleted after all files' templating finishes.
 
-This is best used for files containing components whose code you want to include in your other files, but don't
-need these components as independent files.
+This is best used for files containing components whose code you want to include in your other files, but do not
+need as independent files.
 
 ### Localhost commands
 This is a list of commands that will be executed to run a local web server for testing.
 
 ### The `run-localhost-automatically` field
 If you're running the build tool on a CI system, like GitHub Actions, you can set this variable to `false` to disable
-running the localhost commands and therefore avoid an infinite loop occurring.
+running the localhost commands and avoid an infinite loop.
 
 ### The `custom-pre-generation-commands` field
 Here, you can list commands that will be executed before the pages are processed and generated.
@@ -85,17 +85,17 @@ Here, you can list commands that will be executed before the pages are processed
 Useful for converting Markdown to HTML.
 
 ## The custom `include` function
-A custom `include` function is provided to the templating engine. Using it, you can do automatic copy-paste from a
-file into your file in a way similar to C's `#include` statements.
+A custom `include` function is provided to the templating engine. Using it, you can include the contents of another
+file, similar to C's `#include` statements.
 
-The function receives a list of files. All files' contents are run through the templating engine, and then their
-content is concatenated into a string, which is placed at the position of the include call.
+The function receives a list of files. The contents of all files are run through the templating engine, and then
+concatenated into a string, which is inserted at the position of the include call.
 
-## Custom localisation functions
-We use the [UntitledI18N](https://github.com/MadLadSquad/UntitledI18N) library for localising websites.
+## Custom localization functions
+We use the [UntitledI18N](https://github.com/MadLadSquad/UntitledI18N) library for localizing websites.
 The following 2 functions can be used to translate your page:
 
-1. `_` - Given a string ID, returns the translation. Additionally, pass an array after the ID to feed the positional arguments, or a map to feed temporary variables
+1. `_` - Given a string ID, returns the translation. Additionally, pass an array after the ID to feed the positional arguments, or a map to feed temporary variables.
 1. `ui18n_push_global_variable` - Given a variadic list of arguments, pushes a global variable. Every odd argument (after the function name) is the name of the variable, and every even argument is its value.
 
 Translation config files are stored under the `Translations` directory.
@@ -117,7 +117,7 @@ function there being `UBT::funcExportMain`.
 This function is called every time you build your project. Here you can add custom functions and variables to the
 generator. A reference to the generator used by the build tool is provided to the function as its only argument.
 
-Since this function is written in C++, you will need to rebuild the build tool. To do this easily, run `rebuild.sh` by passing the file location of your project and your project type `--web` (this is what you want to use) or `--framework`. Example:
+Since this function is written in C++, you will need to rebuild the build tool. To do this easily, run `rebuild.sh` by passing the path to your project and the option corresponding to your project type (`--web` or `--framework`). Example:
 ```sh
 ./rebuild.sh .. --web
 ```
